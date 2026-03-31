@@ -1,1123 +1,1265 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vibe Sprint Cities — Emergent × The Product Folks</title>
-    <meta name="description" content="Build your ideas using Emergent in a city near you. Join Vibe Sprint — live in 8 cities across the globe from mid-April to mid-May.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        /* ===== RESET & BASE ===== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #000000;
-            color: #ffffff;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: opacity 0.2s ease;
-        }
-
-        a:hover {
-            opacity: 0.85;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        /* ===== ANNOUNCEMENT BAR ===== */
-        .announcement-bar {
-            background: linear-gradient(90deg, #d4a04a 0%, #e8b84a 30%, #f0c95c 60%, #d4a04a 100%);
-            text-align: center;
-            padding: 10px 20px;
-            font-size: 13px;
-            font-weight: 500;
-            color: #000;
-            letter-spacing: 0.01em;
-        }
-
-        .announcement-bar a {
-            color: #000;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-
-        /* ===== HEADER ===== */
-        .header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(0, 0, 0, 0.92);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .header-inner {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0 32px;
-            height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            font-weight: 800;
-            font-size: 14px;
-            line-height: 1.15;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            flex-shrink: 0;
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-line {
-            display: block;
-        }
-
-        .logo-highlight {
-            color: #e85d8a;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-        }
-
-        .nav a {
-            font-size: 14px;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.85);
-            transition: color 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .nav a:hover {
-            color: #fff;
-            opacity: 1;
-        }
-
-        .nav-cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: #ffffff;
-            color: #000000 !important;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 10px 22px;
-            border-radius: 100px;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            white-space: nowrap;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
-            opacity: 1;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-        }
-
-        .mobile-menu-btn span {
-            width: 22px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-            transition: transform 0.3s ease;
-        }
-
-        /* ===== HERO SECTION ===== */
-        .hero {
-            position: relative;
-            padding: 100px 32px 80px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -60%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 900px;
-            height: 900px;
-            background: radial-gradient(circle, rgba(200, 60, 140, 0.18) 0%, rgba(140, 40, 200, 0.08) 40%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(200, 60, 140, 0.12) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .collab-logos {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        .collab-logo-tpf {
-            font-weight: 800;
-            font-size: 16px;
-            line-height: 1.15;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .collab-logo-tpf .logo-highlight {
-            color: #e85d8a;
-        }
-
-        .collab-x {
-            font-size: 20px;
-            font-weight: 300;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .collab-logo-emergent {
-            display: flex;
-            align-items: center;
-        }
-
-        .collab-logo-emergent img {
-            height: 22px;
-            width: auto;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 100px;
-            padding: 8px 20px;
-            font-size: 13px;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 32px;
-        }
-
-        .hero-badge-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #4ade80;
-            animation: pulse-dot 2s ease infinite;
-        }
-
-        @keyframes pulse-dot {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 5vw, 60px);
-            font-weight: 900;
-            line-height: 1.08;
-            letter-spacing: -0.03em;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #ffffff 0%, #e0d0f0 50%, #f0c0dd 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 18px;
-            font-weight: 400;
-            color: rgba(255, 255, 255, 0.65);
-            max-width: 560px;
-            margin: 0 auto 32px;
-            line-height: 1.65;
-        }
-
-        .hero-date {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.9);
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 14px 28px;
-        }
-
-        .hero-date svg {
-            flex-shrink: 0;
-        }
-
-        /* ===== CITIES SECTION ===== */
-        .cities-section {
-            padding: 40px 32px 100px;
-            max-width: 1240px;
-            margin: 0 auto;
-        }
-
-        .cities-section-header {
-            text-align: center;
-            margin-bottom: 56px;
-        }
-
-        .cities-section-header h2 {
-            font-size: clamp(24px, 3vw, 36px);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-        }
-
-        .cities-section-header p {
-            font-size: 16px;
-            color: rgba(255, 255, 255, 0.55);
-            font-weight: 400;
-        }
-
-        .cities-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        /* ===== CITY CARD ===== */
-        .city-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-
-        .city-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 20px 60px rgba(200, 60, 140, 0.08), 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .city-card-image {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-        }
-
-        .city-card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .city-card:hover .city-card-image img {
-            transform: scale(1.05);
-        }
-
-        .city-card-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.5) 100%);
-            pointer-events: none;
-        }
-
-        .city-card-body {
-            padding: 20px 20px 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            flex: 1;
-        }
-
-        .city-card-info {
-            flex: 1;
-        }
-
-        .city-card-name {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            margin-bottom: 6px;
-        }
-
-        .city-card-details {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .city-card-detail {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .city-card-detail svg {
-            flex-shrink: 0;
-            opacity: 0.5;
-        }
-
-        .city-card-cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #ffffff;
-            color: #000000;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 10px 0;
-            border-radius: 100px;
-            width: 100%;
-            transition: background 0.2s ease, transform 0.15s ease;
-            text-align: center;
-        }
-
-        .city-card:hover .city-card-cta {
-            background: #f0f0f0;
-        }
-
-        .city-card-cta svg {
-            transition: transform 0.2s ease;
-        }
-
-        .city-card:hover .city-card-cta svg {
-            transform: translateX(3px);
-        }
-
-        /* ===== POWERED BY SECTION ===== */
-        .powered-by {
-            text-align: center;
-            padding: 0 32px 80px;
-        }
-
-        .powered-by-inner {
-            max-width: 700px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 20px;
-            padding: 48px 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .powered-by-inner::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(90, 130, 240, 0.08) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .powered-by-label {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: rgba(255, 255, 255, 0.4);
-            margin-bottom: 20px;
-        }
-
-        .powered-by-logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .powered-by-logo img {
-            height: 28px;
-            width: auto;
-        }
-
-        .powered-by-text {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.5);
-            line-height: 1.6;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        /* ===== FOOTER ===== */
-        .footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 56px 32px 40px;
-        }
-
-        .footer-inner {
-            max-width: 1240px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.2fr repeat(3, 1fr);
-            gap: 48px;
-        }
-
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .footer-logo {
-            font-weight: 800;
-            font-size: 13px;
-            line-height: 1.15;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .footer-logo .logo-highlight {
-            color: #e85d8a;
-        }
-
-        .footer-tagline {
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.4);
-            line-height: 1.6;
-            max-width: 260px;
-        }
-
-        .footer-socials {
-            display: flex;
-            gap: 12px;
-            margin-top: 4px;
-        }
-
-        .footer-social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: background 0.2s ease;
-        }
-
-        .footer-social-link:hover {
-            background: rgba(255, 255, 255, 0.1);
-            opacity: 1;
-        }
-
-        .footer-social-link svg {
-            width: 15px;
-            height: 15px;
-            fill: rgba(255, 255, 255, 0.6);
-        }
-
-        .footer-column h4 {
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: rgba(255, 255, 255, 0.35);
-            margin-bottom: 16px;
-        }
-
-        .footer-column ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .footer-column ul a {
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.6);
-            transition: color 0.2s ease;
-        }
-
-        .footer-column ul a:hover {
-            color: #fff;
-            opacity: 1;
-        }
-
-        .footer-bottom {
-            max-width: 1240px;
-            margin: 40px auto 0;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .footer-bottom p {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.3);
-        }
-
-        .footer-bottom-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .footer-bottom-links a {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.3);
-        }
-
-        .footer-bottom-links a:hover {
-            color: rgba(255, 255, 255, 0.6);
-            opacity: 1;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .cities-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
-            }
-
-            .footer-inner {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 36px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav {
-                display: none;
-            }
-
-            .mobile-menu-btn {
-                display: flex;
-            }
-
-            .header-inner {
-                height: 64px;
-                padding: 0 20px;
-            }
-
-            .hero {
-                padding: 72px 20px 60px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .collab-logos {
-                gap: 16px;
-                margin-bottom: 32px;
-            }
-
-            .collab-logo-tpf {
-                font-size: 13px;
-            }
-
-            .collab-logo-emergent img {
-                height: 18px;
-            }
-
-            .collab-x {
-                font-size: 16px;
-            }
-
-            .cities-section {
-                padding: 24px 20px 72px;
-            }
-
-            .cities-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .city-card {
-                flex-direction: row;
-            }
-
-            .city-card-image {
-                width: 120px;
-                aspect-ratio: auto;
-                min-height: 100%;
-            }
-
-            .city-card-body {
-                padding: 16px;
-            }
-
-            .city-card-name {
-                font-size: 17px;
-            }
-
-            .city-card-cta {
-                width: auto;
-                padding: 8px 18px;
-                align-self: flex-start;
-            }
-
-            .powered-by-inner {
-                padding: 36px 24px;
-            }
-
-            .footer {
-                padding: 40px 20px 32px;
-            }
-
-            .footer-inner {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 12px;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .announcement-bar {
-                font-size: 11px;
-                padding: 8px 16px;
-            }
-
-            .hero h1 {
-                font-size: 30px;
-            }
-
-            .hero-date {
-                font-size: 13px;
-                padding: 12px 20px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Announcement Bar -->
-    <div class="announcement-bar">
-        <a href="https://binary.so/r1E8xM2">Looking for a new role? Get referred at top companies</a>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Vibe Sprint Cities &mdash; Emergent &times; The Product Folks
+  </title>
+  <meta content="Build your ideas using Emergent in a city near you. Join Vibe Sprint &mdash; live in 9 cities across the globe from mid-April to mid-May." name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <style>
+   /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+      background-color: #F3F2E9 !important;
+      background-image: url("https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/6857ad5cb51eba837a337992_hero%20section.avif") !important;
+      background-size: 100% auto !important;
+      background-position: top center !important;
+      background-repeat: no-repeat !important;
+      background-attachment: scroll !important;
+      color: #000000 !important;
+      line-height: 1.6 !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ===== ANNOUNCEMENT BAR ===== */
+    .announcement-bar {
+      background: #F8D34D !important; /* TPF specific yellow */
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #000 !important;
+      letter-spacing: 0.01em;
+      border-bottom: 2px solid #000;
+    }
+
+    .announcement-bar a {
+      color: #000 !important;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ===== HEADER OVERRIDE ===== */
+    .navbar {
+      background-color: transparent !important;
+      border-bottom: 2px solid #000 !important;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      padding: 120px 32px 80px !important;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Remove the dark themed glows */
+    .hero::before, .hero::after {
+      display: none !important;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .collab-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .collab-logo-tpf {
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000 !important;
+    }
+
+    .collab-logo-tpf .logo-highlight {
+      color: #EF987C !important; /* TPF Coral */
+    }
+
+    .collab-x {
+      font-size: 20px;
+      font-weight: 300;
+      color: rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .collab-logo-emergent {
+      display: flex;
+      align-items: center;
+    }
+
+    .collab-logo-emergent img {
+      height: 22px;
+      width: auto;
+      filter: brightness(0) !important; /* Make black for light theme */
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF !important;
+      border: 2px solid #000 !important;
+      border-radius: 100px !important;
+      padding: 8px 20px !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      color: #000 !important;
+      margin-bottom: 32px !important;
+      box-shadow: 4px 4px 0px #000 !important;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 84px) !important;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 900 !important;
+      line-height: 1.0 !important;
+      letter-spacing: -0.05em !important;
+      margin-top: 0 !important;
+      margin-bottom: 24px !important;
+      color: #000000 !important;
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
+      text-transform: none !important;
+    }
+
+    .hero p {
+      font-size: 21px !important;
+      font-weight: 500 !important;
+      color: rgba(0, 0, 0, 0.8) !important;
+      max-width: 640px !important;
+      margin: 0 auto 40px !important;
+      line-height: 1.6 !important;
+      opacity: 1 !important;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #000;
+      background: #FFFFFF;
+      border: 2px solid #000;
+      border-radius: 12px;
+      padding: 16px 32px;
+      box-shadow: 4px 4px 0px #000;
+    }
+
+    /* ===== CITIES SECTION ===== */
+    .cities-section {
+      padding: 80px 32px 140px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .cities-section-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .cities-section-header h2 {
+      font-size: clamp(32px, 5vw, 48px) !important;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.04em !important;
+      margin-bottom: 16px !important;
+      color: #000 !important;
+    }
+
+    .cities-section-header p {
+      font-size: 19px !important;
+      color: rgba(0, 0, 0, 0.6) !important;
+      font-weight: 600 !important;
+      opacity: 1 !important;
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 40px !important;
+    }
+
+    /* ===== CITY CARD ===== */
+    .city-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF !important;
+      border: 2px solid #000000 !important;
+      border-radius: 16px !important;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.2s ease !important;
+      cursor: pointer;
+      box-shadow: 6px 6px 0px #000000 !important;
+    }
+
+    .city-card:hover {
+      transform: translate(-3px, -3px) !important;
+      box-shadow: 10px 10px 0px #000000 !important;
+    }
+
+    .city-card-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 2px solid #000000;
+    }
+
+    .city-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: grayscale(0.1);
+    }
+
+    .city-card:hover .city-card-image img {
+      transform: scale(1.05);
+      filter: grayscale(0);
+    }
+
+    .city-card-body {
+      padding: 28px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      background: #FFFFFF !important;
+    }
+
+    .city-card-name {
+      font-size: 26px !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.03em !important;
+      margin-bottom: 8px !important;
+      color: #000 !important;
+    }
+
+    .city-card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .city-card-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px !important;
+      color: rgba(0, 0, 0, 0.7) !important;
+      font-weight: 600 !important;
+    }
+
+    .city-card-detail svg {
+      flex-shrink: 0;
+      color: #000;
+      stroke-width: 2.5px;
+    }
+
+    .city-card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #EF987C !important; /* TPF Coral */
+      color: #000000 !important;
+      font-size: 15px !important;
+      font-weight: 800 !important;
+      padding: 14px 0 !important;
+      border-radius: 10px !important;
+      border: 2px solid #000 !important;
+      width: 100% !important;
+      transition: background 0.2s ease !important;
+      text-align: center;
+      box-shadow: none !important;
+    }
+
+    .city-card:hover .city-card-cta {
+      background: #f08969 !important;
+    }
+
+    /* ===== POWERED BY SECTION ===== */
+    .powered-by {
+      text-align: center;
+      padding: 0 32px 120px;
+    }
+
+    .powered-by-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #FFFFFF !important;
+      border: 2px solid #000000 !important;
+      border-radius: 20px !important;
+      padding: 80px 48px !important;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 8px 8px 0px #000 !important;
+    }
+
+    .powered-by-label {
+      font-size: 13px !important;
+      font-weight: 900 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.2em !important;
+      color: rgba(0, 0, 0, 0.4) !important;
+      margin-bottom: 32px !important;
+    }
+
+    .powered-by-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .powered-by-logo img {
+      height: 36px;
+      width: auto;
+      filter: brightness(0) !important;
+    }
+
+    .powered-by-text {
+      font-size: 19px !important;
+      color: rgba(0, 0, 0, 0.8) !important;
+      line-height: 1.7 !important;
+      max-width: 560px;
+      margin: 0 auto !important;
+      font-weight: 600 !important;
+      opacity: 1 !important;
+    }
+
+    /* ===== FOOTER OVERRIDE ===== */
+    .footer {
+      background-color: #FFFFFF !important;
+      border-top: 2px solid #000 !important;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .cities-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 32px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cities-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+      .hero {
+        padding: 100px 24px 70px !important;
+      }
+      .city-card {
+        box-shadow: 5px 5px 0px #000 !important;
+      }
+      .hero h1 {
+        font-size: 48px !important;
+      }
+    }
+  </style>
+  <link href="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/css/the-product-folkss-new-site-3b0e13.webflow.shared.fb06b8d27.min.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+   <a href="https://binary.so/r1E8xM2">
+    Looking for a new role? Get referred at top companies
+   </a>
+  </div>
+  <!-- Header -->
+  <div class="navbar w-nav" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" data-w-id="a8485f72-c304-ef6d-2d14-74000b978591" role="banner">
+   <div class="padding-global">
+    <div class="container-large nav w-container">
+     <a aria-current="page" class="brand-4 w-nav-brand w--current" href="https://www.theproductfolks.com/">
+      <img alt="" class="nav-logo" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69b4489280d51e7463c0baf5_Mask%20group%20(4).avif"/>
+     </a>
+     <nav class="nav-menu w-nav-menu" role="navigation">
+      <div class="dropdown w-dropdown" data-delay="0" data-hover="true">
+       <div class="nav-link w-dropdown-toggle">
+        <div class="w-icon-dropdown-toggle">
+        </div>
+        <div>
+         Learn
+        </div>
+       </div>
+       <nav class="dropdown-nav w-dropdown-list">
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://prodfolks.substack.com/" target="_blank">
+         <img alt="" class="icon-1x1-medium" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69b43c6fef5512a496cf2eed_envelope-1.svg"/>
+         <div>
+          <div>
+           Weekly AI Newsletter
+          </div>
+         </div>
+         <img alt="" class="icon-1x1-small auto" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/685152b24fd250560e7fe2e8_ArrowUpRight%20(1).svg"/>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.youtube.com/@TheProductFolks/videos" target="_blank">
+         <img alt="" class="icon-1x1-medium" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69c5894c5a6daa10420fd48f_microphone-1.svg"/>
+         <div>
+          <div>
+           Podcasts &amp; Masterclasses
+          </div>
+         </div>
+         <img alt="" class="icon-1x1-small auto" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/685152b24fd250560e7fe2e8_ArrowUpRight%20(1).svg"/>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/product-academy">
+         <img alt="" class="icon-1x1-medium" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69b43b2a2455c69b8d6afe3e_graduation-cap-1.svg"/>
+         <div>
+          <div>
+           Product Academy
+          </div>
+         </div>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/product-management-case-studies">
+         <img alt="" class="icon-1x1-medium" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69b43b645adab2022a9a52e0_folder-1.svg"/>
+         <div>
+          <div>
+           Product Case Studies
+          </div>
+         </div>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/product-teardowns">
+         <img alt="" class="icon-1x1-medium" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69b43bb5877b28c01d0815c3_gear-1.svg"/>
+         <div>
+          <div>
+           Product Teardown
+          </div>
+         </div>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/productpedia-product-management-glossary">
+         <img alt="" class="icon-1x1-medium" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69b43be344e144c48f197368_book-1.svg"/>
+         <div>
+          <div>
+           ProductPedia
+          </div>
+         </div>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/product-management-blog">
+         <img alt="" class="icon-1x1-medium" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69b43c4e3f9cadf459ce9e8f_phone.svg"/>
+         <div>
+          <div>
+           Product Management Blog
+          </div>
+         </div>
+        </a>
+       </nav>
+      </div>
+      <div class="dropdown w-dropdown" data-delay="0" data-hover="true">
+       <div class="nav-link w-dropdown-toggle">
+        <div class="w-icon-dropdown-toggle">
+        </div>
+        <div>
+         Grow
+        </div>
+       </div>
+       <nav class="dropdown-nav w-dropdown-list">
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://binary.so/r1E8xM2" target="_blank">
+         <div>
+          <div>
+           Get Referred
+          </div>
+         </div>
+         <img alt="" class="icon-1x1-small auto" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/685152b24fd250560e7fe2e8_ArrowUpRight%20(1).svg"/>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://binary.so/N2mXFrz" target="_blank">
+         <div>
+          <div>
+           Hire Great Talent
+          </div>
+         </div>
+         <img alt="" class="icon-1x1-small auto" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/685152b24fd250560e7fe2e8_ArrowUpRight%20(1).svg"/>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/product-management-jobs">
+         <div>
+          <div>
+           Product Management Jobs
+          </div>
+         </div>
+        </a>
+       </nav>
+      </div>
+      <div class="dropdown w-dropdown" data-delay="0" data-hover="true">
+       <div class="nav-link w-dropdown-toggle">
+        <div class="w-icon-dropdown-toggle">
+        </div>
+        <div>
+         Gather
+        </div>
+       </div>
+       <nav class="dropdown-nav w-dropdown-list">
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/serendipity-leadership-dinner">
+         <div>
+          <div>
+           Serendipity Leadership Dinners
+          </div>
+         </div>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/product-unconference-2025">
+         <div>
+          <div>
+           Product (Un)Conference
+          </div>
+         </div>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/bits-and-atoms">
+         <div>
+          <div>
+           Bits n Atoms
+          </div>
+         </div>
+        </a>
+        <a class="dropdown-nav-link-wrap w-inline-block" href="https://www.theproductfolks.com/grabchai">
+         <div>
+          <div>
+           Grabchai Global Meetups
+          </div>
+         </div>
+        </a>
+       </nav>
+      </div>
+     </nav>
+     <a class="nav-cta w-inline-block" href="https://www.theproductfolks.com/the-product-folks-community">
+      <div class="nav-cta-text-wrap">
+       <div class="nav-cta-text">
+        Join Community
+       </div>
+      </div>
+     </a>
+     <div class="menu-button w-nav-button">
+      <div class="icon w-icon-nav-menu">
+      </div>
+     </div>
     </div>
-
-    <!-- Header -->
-    <header class="header">
-        <div class="header-inner">
-            <a href="https://www.theproductfolks.com/" class="logo">
-                <span class="logo-text">
-                    <span class="logo-line">THE</span>
-                    <span class="logo-line">PRODUCT</span>
-                    <span class="logo-line">F<span class="logo-highlight">O</span>LKS</span>
-                </span>
-            </a>
-
-            <nav class="nav">
-                <a href="https://www.theproductfolks.com/product-academy">Academy</a>
-                <a href="https://www.theproductfolks.com/product-teardowns">Teardowns</a>
-                <a href="https://www.theproductfolks.com/product-management-jobs">Jobs</a>
-                <a href="https://www.theproductfolks.com/product-management-case-studies">Case Studies</a>
-                <a href="https://www.theproductfolks.com/learn-product-management">Resources</a>
-                <a href="https://www.theproductfolks.com/product-stories-ebook">Ebook</a>
-                <a href="https://www.theproductfolks.com/the-product-folks-community" class="nav-cta">Join the Community</a>
-            </nav>
-
-            <button class="mobile-menu-btn" aria-label="Open menu" onclick="document.querySelector('.nav').classList.toggle('nav--open')">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+   </div>
+  </div>
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+   <div class="hero-content">
+    <!-- Co-branded logos -->
+    <div class="collab-logos">
+     <div class="collab-logo-tpf">
+      <span>
+       THE
+       <br/>
+       PRODUCT
+       <br/>
+       F
+       <span class="logo-highlight">
+        O
+       </span>
+       LKS
+      </span>
+     </div>
+     <span class="collab-x">
+      &times;
+     </span>
+     <div class="collab-logo-emergent">
+      <img alt="Emergent" loading="lazy" src="images/emergent.svg"/>
+     </div>
+    </div>
+    <div class="hero-badge">
+     <span class="hero-badge-dot">
+     </span>
+     Registrations Open
+    </div>
+    <h1>
+     Vibe Sprint &mdash;
+     <br/>
+     Live in 9 Cities
+    </h1>
+    <p>
+     Build your ideas using Emergent in a city near you. Join builders, creators, and product people for an in-person sprint experience.
+    </p>
+    <div class="hero-date">
+     <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+      <rect height="18" rx="2" ry="2" width="18" x="3" y="4">
+      </rect>
+      <line x1="16" x2="16" y1="2" y2="6">
+      </line>
+      <line x1="8" x2="8" y1="2" y2="6">
+      </line>
+      <line x1="3" x2="21" y1="10" y2="10">
+      </line>
+     </svg>
+     Mid-April to Mid-May 2026
+    </div>
+   </div>
+  </section>
+  <!-- Cities Section -->
+  <section class="cities-section" id="cities">
+   <div class="cities-section-header">
+    <h2>
+     Choose Your City
+    </h2>
+    <p>
+     9 cities. 1 sprint. Your next product starts here.
+    </p>
+   </div>
+   <div class="cities-grid">
+    <!-- Mumbai -->
+    <a class="city-card" href="https://luma.com/i9uh9j21" id="card-mumbai" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Mumbai cityscape" loading="lazy" src="images/mumbai.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Mumbai
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <!-- Bangalore -->
+    <a class="city-card" href="https://luma.com/6jzw6n55" id="card-bangalore" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Bangalore cityscape" loading="lazy" src="images/bangalore.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Bangalore
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <!-- Chennai -->
+    <a class="city-card" href="https://luma.com/tpjjbpww" id="card-chennai" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Chennai cityscape" loading="lazy" src="images/chennai.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Chennai
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <!-- Jakarta -->
+    <a class="city-card" href="https://luma.com/gvwov53s" id="card-jakarta" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Jakarta cityscape" loading="lazy" src="images/jakarta.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Jakarta
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <!-- Singapore -->
+    <a class="city-card" href="https://luma.com/hvnrui0y" id="card-singapore" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Singapore cityscape" loading="lazy" src="images/singapore.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Singapore
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <!-- Berlin -->
+    <a class="city-card" href="https://luma.com/f2n5p1p4" id="card-berlin" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Berlin cityscape" loading="lazy" src="images/berlin.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Berlin
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <!-- San Francisco -->
+    <a class="city-card" href="https://luma.com/odznju1p" id="card-sf" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="San Francisco cityscape" loading="lazy" src="images/sf.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        San Francisco
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <!-- Toronto -->
+    <a class="city-card" href="https://luma.com/n49s65n9" id="card-toronto" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Toronto cityscape" loading="lazy" src="images/toronto.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Toronto
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+    <a class="city-card" href="https://luma.com/wfdtoamq" id="card-delhi" rel="noopener" target="_blank">
+     <div class="city-card-image">
+      <img alt="Delhi cityscape" loading="lazy" src="images/delhi.png"/>
+     </div>
+     <div class="city-card-body">
+      <div class="city-card-info">
+       <div class="city-card-name">
+        Delhi
+       </div>
+       <div class="city-card-details">
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <rect height="18" rx="2" width="18" x="3" y="4">
+          </rect>
+          <line x1="16" x2="16" y1="2" y2="6">
+          </line>
+          <line x1="8" x2="8" y1="2" y2="6">
+          </line>
+          <line x1="3" x2="21" y1="10" y2="10">
+          </line>
+         </svg>
+         April 26, 2026 &middot; 10:00 AM
+        </span>
+        <span class="city-card-detail">
+         <svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z">
+          </path>
+          <circle cx="12" cy="10" r="3">
+          </circle>
+         </svg>
+         Venue TBA
+        </span>
+       </div>
+      </div>
+      <span class="city-card-cta">
+       Register Now
+       <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14">
+        <line x1="5" x2="19" y1="12" y2="12">
+        </line>
+        <polyline points="12 5 19 12 12 19">
+        </polyline>
+       </svg>
+      </span>
+     </div>
+    </a>
+   </div>
+  </section>
+  <!-- Powered by Emergent -->
+  <section class="powered-by">
+   <div class="powered-by-inner">
+    <div class="powered-by-label">
+     Powered By
+    </div>
+    <div class="powered-by-logo">
+     <img alt="Emergent" src="images/emergent.svg"/>
+    </div>
+    <p class="powered-by-text">
+     From idea to app in minutes. Emergent is an AI-powered development platform for creators, entrepreneurs, and developers.
+    </p>
+   </div>
+  </section>
+  <!-- Footer -->
+  <div class="footer">
+   <div class="section-cta">
+    <div class="padding-global">
+     <div class="container-large">
+      <div class="padding-section-medium">
+       <div class="text-tag-wrapper">
+        <div class="text-tag" data-w-id="2f6f09e4-b610-723f-d1a2-d7f64a27b6f6">
+         newsletter
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-
-            <!-- Co-branded logos -->
-            <div class="collab-logos">
-                <div class="collab-logo-tpf">
-                    <span>THE<br>PRODUCT<br>F<span class="logo-highlight">O</span>LKS</span>
-                </div>
-                <span class="collab-x">×</span>
-                <div class="collab-logo-emergent">
-                    <img src="images/emergent.svg" alt="Emergent" loading="lazy">
-                </div>
-            </div>
-
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                Registrations Open
-            </div>
-
-            <h1>Vibe Sprint —<br>Live in 8 Cities</h1>
-            <p>Build your ideas using Emergent in a city near you. Join builders, creators, and product people for an in-person sprint experience.</p>
-
-            <div class="hero-date">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                    <line x1="16" y1="2" x2="16" y2="6"/>
-                    <line x1="8" y1="2" x2="8" y2="6"/>
-                    <line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-                Mid-April to Mid-May 2026
-            </div>
+       </div>
+       <div class="home-heading-wrapper smaller" data-w-id="2f6f09e4-b610-723f-d1a2-d7f64a27b6f8">
+        <h2 class="text-align-center">
+         Master AI Before
+        </h2>
+        <div class="hero-span-wrapper">
+         <h2 class="text-align-center">
+          <span class="heading-green-span" data-w-id="2f6f09e4-b610-723f-d1a2-d7f64a27b6fd">
+           <em>
+            It Replaces You
+           </em>
+          </span>
+         </h2>
+         <img alt="" class="scrilbble" data-w-id="2f6f09e4-b610-723f-d1a2-d7f64a27b700" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/6857b3e668c32eca04f39c45_Line-1%20(1).svg"/>
         </div>
-    </section>
-
-    <!-- Cities Section -->
-    <section class="cities-section" id="cities">
-        <div class="cities-section-header">
-            <h2>Choose Your City</h2>
-            <p>8 cities. 1 sprint. Your next product starts here.</p>
+       </div>
+       <div class="spacer-medium">
+       </div>
+       <div class="max-width-small custom" data-w-id="2f6f09e4-b610-723f-d1a2-d7f64a27b702">
+        <div class="text-color-dark-grey">
+         Weekly case studies, workflows, tools, and real-world insights to help you ship AI-native products.
         </div>
-
-        <div class="cities-grid">
-
-            <!-- Mumbai -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-mumbai">
-                <div class="city-card-image">
-                    <img src="images/mumbai.png" alt="Mumbai cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">Mumbai</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Bangalore -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-bangalore">
-                <div class="city-card-image">
-                    <img src="images/bangalore.png" alt="Bangalore cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">Bangalore</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Chennai -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-chennai">
-                <div class="city-card-image">
-                    <img src="images/chennai.png" alt="Chennai cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">Chennai</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Jakarta -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-jakarta">
-                <div class="city-card-image">
-                    <img src="images/jakarta.png" alt="Jakarta cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">Jakarta</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Singapore -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-singapore">
-                <div class="city-card-image">
-                    <img src="images/singapore.png" alt="Singapore cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">Singapore</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Berlin -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-berlin">
-                <div class="city-card-image">
-                    <img src="images/berlin.png" alt="Berlin cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">Berlin</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- San Francisco -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-sf">
-                <div class="city-card-image">
-                    <img src="images/sf.png" alt="San Francisco cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">San Francisco</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Toronto -->
-            <a href="https://lu.ma/grabchai" target="_blank" rel="noopener" class="city-card" id="card-toronto">
-                <div class="city-card-image">
-                    <img src="images/toronto.png" alt="Toronto cityscape" loading="lazy">
-                </div>
-                <div class="city-card-body">
-                    <div class="city-card-info">
-                        <div class="city-card-name">Toronto</div>
-                        <div class="city-card-details">
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                April 26, 2026 · 10:00 AM
-                            </span>
-                            <span class="city-card-detail">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Venue TBA
-                            </span>
-                        </div>
-                    </div>
-                    <span class="city-card-cta">
-                        Register Now
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-
+       </div>
+       <div class="spacer-medium">
+       </div>
+       <div class="button-wrapper" data-w-id="2f6f09e4-b610-723f-d1a2-d7f64a27b706">
+        <a class="button is-icon white w-inline-block" href="https://prodfolks.substack.com/" target="_blank">
+         <div class="button-text-wrapper">
+          <div>
+           Join 100k+ readers
+          </div>
+         </div>
+         <div class="button-icon-wrapper">
+          <img alt="" class="icon-1x1-small custom" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/68515153aed83261997f16e7_ArrowUpRight.svg"/>
+         </div>
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="padding-global">
+    <div class="container-large">
+     <div class="padding-section-medium">
+      <div class="w-layout-grid footer-grid">
+       <div class="footer-log-wrapper" data-w-id="1e0e02ef-ed18-6027-7472-94f610793360" id="w-node-_1e0e02ef-ed18-6027-7472-94f610793360-1079335b">
+        <a aria-current="page" class="w-inline-block w--current" href="https://www.theproductfolks.com/">
+         <img alt="" class="footer-logo" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/68933db3846050fe5b96f23a_67d94f1a7fe44cb4b7f41620_60ba3597fe8072c9bd03bc3f_TPF_20logo_20(1).avif"/>
+        </a>
+        <div class="text-color-dark-grey">
+         The Product Folks is one of the world's largest volunteer-driven communities of product builders, leaders and founders who want to shape the future and grow together
         </div>
-    </section>
-
-    <!-- Powered by Emergent -->
-    <section class="powered-by">
-        <div class="powered-by-inner">
-            <div class="powered-by-label">Powered By</div>
-            <div class="powered-by-logo">
-                <img src="images/emergent.svg" alt="Emergent">
-            </div>
-            <p class="powered-by-text">From idea to app in minutes. Emergent is an AI-powered development platform for creators, entrepreneurs, and developers.</p>
+       </div>
+       <div class="footer-link-wrapper" data-w-id="1e0e02ef-ed18-6027-7472-94f610793364">
+        <div class="text-size-18px">
+         <strong>
+          Learn
+         </strong>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    THE<br>PRODUCT<br>F<span class="logo-highlight">O</span>LKS
-                </div>
-                <p class="footer-tagline">The world's most passionate product community. Built by product people, for product people.</p>
-                <div class="footer-socials">
-                    <a href="https://twitter.com/theproductfolks" target="_blank" rel="noopener" class="footer-social-link" aria-label="Twitter">
-                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/company/theproductfolks/" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/theproductfolks/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                    </a>
-                </div>
-            </div>
-
-            <div class="footer-column">
-                <h4>Programs</h4>
-                <ul>
-                    <li><a href="https://www.theproductfolks.com/product-unconference-2025">Product (Un)Conference</a></li>
-                    <li><a href="https://www.theproductfolks.com/product-led-growth">Product Led Growth</a></li>
-                    <li><a href="https://www.theproductfolks.com/insurjo-product-management-program">Insurjo</a></li>
-                    <li><a href="https://www.theproductfolks.com/product-events">Events</a></li>
-                    <li><a href="https://www.theproductfolks.com/product-teardowns">Teardowns</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column">
-                <h4>Resources</h4>
-                <ul>
-                    <li><a href="https://www.theproductfolks.com/100-product-managers">100 PMs</a></li>
-                    <li><a href="https://www.theproductfolks.com/productpedia-product-management-glossary">ProductPedia</a></li>
-                    <li><a href="https://www.theproductfolks.com/product-management-case-studies">Case Studies</a></li>
-                    <li><a href="https://www.theproductfolks.com/learn-product-management">Learn PM</a></li>
-                    <li><a href="https://www.theproductfolks.com/product-management-blog">Blog</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="https://www.theproductfolks.com/about-us">About</a></li>
-                    <li><a href="https://www.theproductfolks.com/product-stories-ebook">E-book</a></li>
-                    <li><a href="https://www.theproductfolks.com/startup-deals-offers">Dealkit</a></li>
-                    <li><a href="https://www.theproductfolks.com/women-in-product">Women in Product</a></li>
-                    <li><a href="https://www.theproductfolks.com/product-management-jobs">Jobs</a></li>
-                </ul>
-            </div>
+        <a class="footer-link" href="https://prodfolks.substack.com/" target="_blank">
+         AI&nbsp;Newsletter
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/product-academy">
+         Product Academy
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/product-management-case-studies">
+         Product Case Studies
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/product-teardowns">
+         Product Teardown
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/productpedia-product-management-glossary">
+         ProductPedia
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/product-management-blog">
+         Product Management Blog
+        </a>
+       </div>
+       <div class="footer-link-wrapper" data-w-id="1e0e02ef-ed18-6027-7472-94f610793371">
+        <div class="text-size-18px">
+         <strong>
+          Grow
+         </strong>
         </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 The Product Folks. All rights reserved.</p>
-            <div class="footer-bottom-links">
-                <a href="https://www.theproductfolks.com/privacy-policy">Privacy Policy</a>
-                <a href="https://www.theproductfolks.com/terms-and-conditions">Terms &amp; Conditions</a>
-                <a href="https://www.theproductfolks.com/contact-us">Contact Us</a>
-            </div>
+        <a class="footer-link" href="https://binary.so/r1E8xM2" target="_blank">
+         Get Referred to Top Roles
+        </a>
+        <a class="footer-link" href="https://binary.so/N2mXFrz" target="_blank">
+         Hire Great Talent
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/product-management-jobs">
+         Product Management Jobs
+        </a>
+       </div>
+       <div class="footer-link-wrapper" data-w-id="8c6724d6-5751-bd51-87f5-5986d189a315">
+        <div class="text-size-18px">
+         <strong>
+          Gather
+         </strong>
         </div>
-    </footer>
-
-</body>
+        <a class="footer-link" href="https://www.theproductfolks.com/serendipity-leadership-dinner">
+         Serendipity Leadership Dinners
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/product-unconference-2025">
+         Product (Un)Conference
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/bits-and-atoms">
+         Bits n Atoms
+        </a>
+        <a class="footer-link" href="https://www.theproductfolks.com/grabchai">
+         Grabchai Global Meetups
+        </a>
+       </div>
+      </div>
+      <div class="footer-divider">
+      </div>
+      <div class="footer-bottom-wrapper" data-w-id="1e0e02ef-ed18-6027-7472-94f61079337f">
+       <div class="footer-social-wrapper">
+        <a class="footer-social-link w-inline-block" href="https://www.linkedin.com/company/theproductfolks/" target="_blank">
+         <div class="icon-embed-xsmall w-embed">
+          <svg aria-hidden="true" class="iconify iconify--carbon" height="100%" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 32 32" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+           <path d="M26.2 4H5.8C4.8 4 4 4.8 4 5.7v20.5c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V5.7c0-.9-.8-1.7-1.8-1.7M11.1 24.4H7.6V13h3.5zm-1.7-13c-1.1 0-2.1-.9-2.1-2.1s.9-2.1 2.1-2.1c1.1 0 2.1.9 2.1 2.1s-1 2.1-2.1 2.1m15.1 12.9H21v-5.6c0-1.3 0-3.1-1.9-3.1S17 17.1 17 18.5v5.7h-3.5V13h3.3v1.5h.1c.5-.9 1.7-1.9 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.2z" fill="currentColor">
+           </path>
+          </svg>
+         </div>
+        </a>
+        <a class="footer-social-link w-inline-block" href="https://www.instagram.com/theproductfolks/" target="_blank">
+         <div class="icon-embed-xsmall w-embed">
+          <svg aria-hidden="true" class="iconify iconify--ph" height="100%" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+           <path d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m48-136H80a56.06 56.06 0 0 0-56 56v96a56.06 56.06 0 0 0 56 56h96a56.06 56.06 0 0 0 56-56V80a56.06 56.06 0 0 0-56-56m40 152a40 40 0 0 1-40 40H80a40 40 0 0 1-40-40V80a40 40 0 0 1 40-40h96a40 40 0 0 1 40 40ZM192 76a12 12 0 1 1-12-12a12 12 0 0 1 12 12" fill="currentColor">
+           </path>
+          </svg>
+         </div>
+        </a>
+        <a class="footer-social-link w-inline-block" href="https://www.youtube.com/channel/UCLnL1OWS0OXEUKAoFdaEFlQ" target="_blank">
+         <div class="icon-embed-xsmall w-embed">
+          <svg aria-hidden="true" class="iconify iconify--bx" height="100%" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+           <path d="M21.593 7.203a2.506 2.506 0 0 0-1.762-1.766C18.265 5.007 12 5 12 5s-6.264-.007-7.831.404a2.56 2.56 0 0 0-1.766 1.778c-.413 1.566-.417 4.814-.417 4.814s-.004 3.264.406 4.814c.23.857.905 1.534 1.763 1.765c1.582.43 7.83.437 7.83.437s6.265.007 7.831-.403a2.515 2.515 0 0 0 1.767-1.763c.414-1.565.417-4.812.417-4.812s.02-3.265-.407-4.831zM9.996 15.005l.005-6l5.207 3.005l-5.212 2.995z" fill="currentColor">
+           </path>
+          </svg>
+         </div>
+        </a>
+        <a class="footer-social-link w-inline-block" href="https://twitter.com/TheProductfolks" target="_blank">
+         <div class="icon-embed-xsmall w-embed">
+          <svg fill="none" height="80" transform="rotate(0 0 0)" viewbox="0 0 24 24" width="80" xmlns="http://www.w3.org/2000/svg">
+           <path d="M17.7512 2.96094H20.818L14.1179 10.6187L22 21.0391H15.8284L10.9946 14.7191L5.4636 21.0391H2.39492L9.56132 12.8483L2 2.96094H8.32824L12.6976 8.73762L17.7512 2.96094ZM16.6748 19.2035H18.3742L7.40492 4.70014H5.58132L16.6748 19.2035Z" fill="#343C54">
+           </path>
+          </svg>
+         </div>
+        </a>
+       </div>
+       <div class="footer-small-links-wrapper">
+        <a class="text-size-xsmall text-color-dark-grey text-style-no-underline" href="https://www.theproductfolks.com/privacy-policy">
+         Privacy Policy
+        </a>
+        <a class="text-size-xsmall text-color-dark-grey text-style-no-underline" href="https://www.theproductfolks.com/terms-and-conditions">
+         Terms and Conditions
+        </a>
+        <a class="text-size-xsmall text-color-dark-grey text-style-no-underline" href="https://www.theproductfolks.com/payment-refund-and-cancellation-policy">
+         Payment and Refund Policy
+        </a>
+        <a class="text-size-xsmall text-color-dark-grey text-style-no-underline" href="https://www.theproductfolks.com/contact-us">
+         Contact Us
+        </a>
+       </div>
+       <div class="creative-wrapper">
+        <div class="text-color-dark-grey">
+         Creative Partners
+        </div>
+        <div class="div-block-323">
+         <a class="w-inline-block" href="https://epyc.in/" target="_blank">
+          <img alt="" class="creative-logo" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69bd13ebb79328ed7e7bf847_ZVRGy5Fmj2tiYeFqauCtBHpkHoM.svg"/>
+         </a>
+         <a class="w-inline-block" href="https://www.lemonfizz.studio/" target="_blank">
+          <img alt="" class="creative-logo" loading="lazy" src="https://cdn.prod.website-files.com/684bf67a638fa90c1418ba7c/69bd180d0a45340ff9b7d504_Frame%202%20(6).avif"/>
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </body>
 </html>
